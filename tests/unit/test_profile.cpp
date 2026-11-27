@@ -28,7 +28,7 @@ VTEST(registry_lists_all_gpus) {
       "nvidia/vr200", "nvidia/thor",
       "nvidia/rtx-pro-6000-server", "nvidia/rtx-pro-6000-max-q", "nvidia/rtx-pro-4500", "nvidia/rtx6000-ada", "nvidia/rtx-a6000", "nvidia/rtx-a5000", "nvidia/a100-80gb-pcie", "nvidia/h100-nvl", "nvidia/h200-nvl", "nvidia/rtx4080", "nvidia/rtx3070",
       "amd/mi250x", "amd/mi300x", "amd/mi325x", "amd/mi350x", "amd/mi455x", "amd/rx7900xtx", "amd/rx9070xt",
-      "amd/rx6900xt", "amd/rx6800", "amd/rx6700xt"};
+      "amd/rx6900xt", "amd/rx6800", "amd/rx6700xt", "amd/v620"};
   VCHECK_EQ(ids.size(), expected.size());
   for (const auto& want : expected)
     VCHECK(std::find(ids.begin(), ids.end(), want) != ids.end());
@@ -52,7 +52,7 @@ VTEST(all_builtin_profiles_parse) {
                           p.id == "nvidia/h100-pcie" || p.id == "nvidia/t4" ||
                           p.id == "nvidia/a10g" || p.id == "nvidia/l4" ||
                           p.id == "nvidia/l40s" || p.id == "nvidia/rtx-pro-6000-server" || p.id == "nvidia/rtx-pro-4500" ||
-                          p.id == "amd/mi325x" || p.id == "amd/rx6800" || p.id == "amd/rx6700xt");
+                          p.id == "amd/mi325x" || p.id == "amd/rx6800" || p.id == "amd/rx6700xt" || p.id == "amd/v620");
     // AMD parts have no compute capability, and the profile that carried a
     // plausible "9.4" was inventing one. Each vendor is asked for the thing it
     // actually has.
@@ -602,8 +602,8 @@ VTEST(every_builtin_profile_tags_its_numerics) {
   // A Turing card has no tf32 form, so the T4's tf32 chunk is the model's number and not its own measurement.
   VCHECK(vgpu::load_gpu("nvidia/t4").provenance_of("numerics.tensor_sum_chunk_tf32") == Provenance::Inferred);
   VCHECK(vgpu::load_gpu("nvidia/t4").provenance_of("numerics.tensor_sum_chunk") == Provenance::Measured);
-  // The two Radeon cards that were read: what HIP reported on the card is measured, what no tool reports is not.
-  for (const char* id : {"amd/rx6800", "amd/rx6700xt"}) {
+  // The three Radeon cards that were read: what HIP reported on the card is measured, what no tool reports is not.
+  for (const char* id : {"amd/rx6800", "amd/rx6700xt", "amd/v620"}) {
     const DeviceProfile p = vgpu::load_gpu(id);
     VCHECK(p.provenance_of("limits.multiprocessors") == Provenance::Measured);
     VCHECK(p.provenance_of("limits.max_blocks_per_sm") == Provenance::Inferred);

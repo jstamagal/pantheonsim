@@ -23,15 +23,16 @@ const embedded::ConfigImage* captured(const telemetry::DeviceSample& d);
 
 // BAR0 the framebuffer aperture, BAR2 the doorbells, both 64-bit and
 // prefetchable; BAR5 the registers. Sizes are a model, not measured per card --
-// except a card that was read (the RX 6800, the RX 6700 XT), whose BAR2 is a 256 MB
-// aperture, whose BAR4 is a legacy 256-byte I/O-port window, and whose registers
-// are 1 MB.
+// except a Radeon that was read with an I/O-port BAR in its captured bytes (the RX 6800,
+// the RX 6700 XT), whose BAR2 is a 256 MB aperture, whose BAR4 is a legacy 256-byte
+// I/O-port window, and whose registers are 1 MB. The Pro V620 was read too, and has
+// what the model gives: a 2 MB BAR2, no BAR4, 512 KB of registers.
 std::array<BarLayout, 6> amd_bars(const telemetry::DeviceSample& d) {
   std::array<BarLayout, 6> b{};
   const Windows w = windows(d);
   const uint64_t fb = pow2_at_least(d.vram_total_bytes ? d.vram_total_bytes : (1ull << 28));
   b[0] = {fb, false, true, true, false, w.mmio64};
-  if (captured(d)) {
+  if (const embedded::ConfigImage* img = captured(d); img && (img->bytes[0x20] & 1)) {
     b[1].high = true;
     b[2] = {256ull << 20, false, true, true, false, w.mmio64 + 0x8000000000ull};
     b[3].high = true;
@@ -47,12 +48,13 @@ std::array<BarLayout, 6> amd_bars(const telemetry::DeviceSample& d) {
 }
 
 bool is_amd(const telemetry::DeviceSample& d) { return std::strcmp(d.vendor, "amd") == 0; }
-// The captured configuration space a device replays, if its card has one: the RX 6800's, the RX 6700 XT's
-// (amd/registers/measurements/). Their chips' other boards (the RX 6900 XT shares the RX 6800's Navi 21)
-// keep the generic layout, since a board's own bytes -- revision, subsystem, firmware's choices -- are not theirs.
+// The captured configuration space a device replays, if its card has one: the RX 6800's, the RX 6700 XT's,
+// the Pro V620's (amd/registers/measurements/). Their chips' other boards (the RX 6900 XT shares the RX 6800's
+// Navi 21) keep the generic layout, since a board's own bytes -- revision, subsystem, firmware's choices -- are not theirs.
 const embedded::ConfigImage* captured(const telemetry::DeviceSample& d) {
   const char* want = std::strcmp(d.name, "AMD Radeon RX 6800") == 0     ? "amd-rx6800"
                      : std::strcmp(d.name, "AMD Radeon RX 6700 XT") == 0 ? "amd-rx6700xt"
+                     : std::strcmp(d.name, "AMD Radeon Pro V620") == 0  ? "amd-v620"
                                                                           : nullptr;
   if (!want) return nullptr;
   for (const auto& img : embedded::kConfigImages)

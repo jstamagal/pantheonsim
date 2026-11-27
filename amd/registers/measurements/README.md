@@ -1,4 +1,4 @@
-# AMD Radeon RX 6800 and RX 6700 XT, measured
+# AMD Radeon RX 6800, RX 6700 XT and Radeon Pro V620, measured
 
 Read from two cards in one machine on 2026-10-09: Ubuntu 24.04, Linux 7.0 with amdgpu, ROCm 7.2.0,
 both on PCIe 4.0 x16, idle. The machine's integrated GPU (gfx1036) is not profiled.
@@ -7,6 +7,12 @@ both on PCIe 4.0 x16, idle. The machine's integrated GPU (gfx1036) is not profil
 | --- | --- | --- |
 | `rx6800/` | Radeon RX 6800, 16 GB, VBIOS 113-D4120900-101, PCI 1002:73bf rev c3, subsystem 1002:0e3a | Navi 21, gfx1030, 60 CUs |
 | `rx6700xt/` | Radeon RX 6700 XT, 12 GB, VBIOS 113-D5121100-101, PCI 1002:73df rev c1, subsystem 1002:0e36 | Navi 22, gfx1031, 40 CUs |
+| `v620/` | Radeon Pro V620, 32 GB, VBIOS 113-D6030500-100, PCI 1002:73a1 rev 00, subsystem 1002:0e34 | Navi 21, gfx1030, 72 CUs |
+
+The V620 was read later and on another machine: 2026-11-27, Arch (CachyOS) with Linux 7.4 and amdgpu, ROCm 7.14.0,
+PCIe 4.0 x16, idle, the second of two V620s (07:00.0). Its `rocminfo.txt` keeps the host CPU and this card. It is a
+display controller (class 0x038000), not a VGA one, with a 2 MB BAR2, no I/O-port BAR and 512 KB of registers, so its
+BARs are the model's own; the capability chain (from 0x48, with SR-IOV at 0x330) is the card's.
 
 | File | What it is |
 | --- | --- |

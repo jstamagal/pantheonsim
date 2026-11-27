@@ -1,0 +1,432 @@
+{
+    "gpu_data": [
+        {
+            "gpu": 1,
+            "asic": {
+                "market_name": "AMD Radeon Pro V620",
+                "vendor_id": "0x1002",
+                "vendor_name": "Advanced Micro Devices Inc. [AMD/ATI]",
+                "subvendor_id": "0x1002",
+                "device_id": "0x73a1",
+                "subsystem_id": "0x0e34",
+                "rev_id": "0x00",
+                "chip_rev_id": "0x01",
+                "external_rev_id": "0x29",
+                "asic_serial": "(removed)",
+                "oam_id": "N/A",
+                "physical_acc_id": "N/A",
+                "num_compute_units": 72,
+                "target_graphics_version": "gfx1030",
+                "flags": 16
+            },
+            "bus": {
+                "bdf": "0000:07:00.0",
+                "max_pcie_width": 16,
+                "max_pcie_speed": {
+                    "value": 16,
+                    "unit": "GT/s"
+                },
+                "pcie_levels": {
+                    "0": [
+                        "2.5 GT/s",
+                        "1"
+                    ],
+                    "1": [
+                        "16.0 GT/s",
+                        "4"
+                    ]
+                },
+                "pcie_interface_version": "Gen 4",
+                "slot_type": "CEM"
+            },
+            "ifwi": {
+                "name": "NAVI21 GLXE DC D60305 GDDR6 32GB HEADLESS",
+                "build_date": "2022/04/08 12:11",
+                "part_number": "113-D6030500-100",
+                "version": "606253",
+                "boot_firmware": "020.001.000.071.018253"
+            },
+            "limit": {
+                "ppt0": {
+                    "max_power_limit": {
+                        "value": 275,
+                        "unit": "W"
+                    },
+                    "min_power_limit": {
+                        "value": 125,
+                        "unit": "W"
+                    },
+                    "socket_power_limit": {
+                        "value": 225,
+                        "unit": "W"
+                    }
+                },
+                "ppt1": {
+                    "max_power_limit": "N/A",
+                    "min_power_limit": "N/A",
+                    "socket_power_limit": "N/A"
+                },
+                "slowdown_edge_temperature": {
+                    "value": 100,
+                    "unit": "C"
+                },
+                "slowdown_hotspot_temperature": {
+                    "value": 100,
+                    "unit": "C"
+                },
+                "slowdown_vram_temperature": {
+                    "value": 98,
+                    "unit": "C"
+                },
+                "shutdown_edge_temperature": {
+                    "value": 105,
+                    "unit": "C"
+                },
+                "shutdown_hotspot_temperature": {
+                    "value": 105,
+                    "unit": "C"
+                },
+                "shutdown_vram_temperature": {
+                    "value": 103,
+                    "unit": "C"
+                },
+                "ptl_state": "N/A",
+                "ptl_format": "N/A"
+            },
+            "driver": {
+                "name": "amdgpu",
+                "version": "N/A",
+                "os_kernel_version": "7.4.0-rc4-1-cachyos-rc"
+            },
+            "board": {
+                "model_number": "102-D60305-00",
+                "product_serial": "(removed)",
+                "fru_id": "113-AMDD60305000A.006",
+                "product_name": "AMD RADEON PRO V620 Azure",
+                "manufacturer_name": "AMD"
+            },
+            "ras": {
+                "eeprom_version": "N/A",
+                "bad_page_threshold": "N/A",
+                "bad_page_threshold_exceeded": "N/A",
+                "parity_schema": "N/A",
+                "single_bit_schema": "N/A",
+                "double_bit_schema": "N/A",
+                "poison_schema": "N/A",
+                "ecc_block_state": "N/A"
+            },
+            "soc_pstate": "N/A",
+            "xgmi_plpd": "N/A",
+            "profile": {
+                "available_profiles": [
+                    "CUSTOM",
+                    "VIDEO",
+                    "POWER_SAVING",
+                    "COMPUTE",
+                    "VR",
+                    "3D_FULL_SCREEN",
+                    "BOOTUP_DEFAULT"
+                ],
+                "current": "COMPUTE",
+                "num_profiles": 28
+            },
+            "process_isolation": "Disabled",
+            "numa": {
+                "node": 0,
+                "affinity": -1,
+                "cpu_affinity": "N/A",
+                "socket_affinity": {
+                    "cpu_list_0": {
+                        "bitmask": "00000000FFFFFFFF",
+                        "cpu_cores_affinity": "0-31"
+                    }
+                }
+            },
+            "vram": {
+                "type": "GDDR6",
+                "vendor": "SAMSUNG",
+                "size": {
+                    "value": 32752,
+                    "unit": "MB"
+                },
+                "bit_width": 256,
+                "max_bandwidth": {
+                    "value": "N/A",
+                    "unit": "GB/s"
+                }
+            },
+            "cache_info": [
+                {
+                    "cache": 0,
+                    "cache_acronym": "L1D",
+                    "cache_properties": [
+                        "DATA_CACHE",
+                        "SIMD_CACHE"
+                    ],
+                    "cache_size": {
+                        "value": 16,
+                        "unit": "KB"
+                    },
+                    "cache_level": 1,
+                    "max_num_cu_shared": 1,
+                    "num_cache_instance": 72,
+                    "total_cache_size": {
+                        "value": 1152,
+                        "unit": "KB"
+                    }
+                },
+                {
+                    "cache": 1,
+                    "cache_acronym": "L1I",
+                    "cache_properties": [
+                        "INST_CACHE",
+                        "SIMD_CACHE"
+                    ],
+                    "cache_size": {
+                        "value": 32,
+                        "unit": "KB"
+                    },
+                    "cache_level": 1,
+                    "max_num_cu_shared": 2,
+                    "num_cache_instance": 36,
+                    "total_cache_size": {
+                        "value": 1152,
+                        "unit": "KB"
+                    }
+                },
+                {
+                    "cache": 2,
+                    "cache_acronym": "L1D",
+                    "cache_properties": [
+                        "DATA_CACHE",
+                        "SIMD_CACHE"
+                    ],
+                    "cache_size": {
+                        "value": 16,
+                        "unit": "KB"
+                    },
+                    "cache_level": 1,
+                    "max_num_cu_shared": 2,
+                    "num_cache_instance": 36,
+                    "total_cache_size": {
+                        "value": 576,
+                        "unit": "KB"
+                    }
+                },
+                {
+                    "cache": 3,
+                    "cache_acronym": "L1D",
+                    "cache_properties": [
+                        "DATA_CACHE",
+                        "SIMD_CACHE"
+                    ],
+                    "cache_size": {
+                        "value": 128,
+                        "unit": "KB"
+                    },
+                    "cache_level": 1,
+                    "max_num_cu_shared": 8,
+                    "num_cache_instance": 4,
+                    "total_cache_size": {
+                        "value": 512,
+                        "unit": "KB"
+                    }
+                },
+                {
+                    "cache": 4,
+                    "cache_acronym": "L1D",
+                    "cache_properties": [
+                        "DATA_CACHE",
+                        "SIMD_CACHE"
+                    ],
+                    "cache_size": {
+                        "value": 128,
+                        "unit": "KB"
+                    },
+                    "cache_level": 1,
+                    "max_num_cu_shared": 10,
+                    "num_cache_instance": 4,
+                    "total_cache_size": {
+                        "value": 512,
+                        "unit": "KB"
+                    }
+                },
+                {
+                    "cache": 5,
+                    "cache_acronym": "L2",
+                    "cache_properties": [
+                        "DATA_CACHE",
+                        "SIMD_CACHE"
+                    ],
+                    "cache_size": {
+                        "value": 4096,
+                        "unit": "KB"
+                    },
+                    "cache_level": 2,
+                    "max_num_cu_shared": 72,
+                    "num_cache_instance": 1,
+                    "total_cache_size": {
+                        "value": 4096,
+                        "unit": "KB"
+                    }
+                },
+                {
+                    "cache": 6,
+                    "cache_acronym": "L3",
+                    "cache_properties": [
+                        "DATA_CACHE",
+                        "SIMD_CACHE"
+                    ],
+                    "cache_size": {
+                        "value": 131072,
+                        "unit": "KB"
+                    },
+                    "cache_level": 3,
+                    "max_num_cu_shared": 72,
+                    "num_cache_instance": 1,
+                    "total_cache_size": {
+                        "value": 131072,
+                        "unit": "KB"
+                    }
+                }
+            ],
+            "mem_carveout": "N/A",
+            "ampp": "N/A",
+            "clock": {
+                "sys": {
+                    "current_level": 1,
+                    "frequency_levels": {
+                        "Level 0": {
+                            "value": "500",
+                            "unit": "MHz"
+                        },
+                        "Level 1": {
+                            "value": "2650",
+                            "unit": "MHz"
+                        },
+                        "Level 2": {
+                            "value": "2570",
+                            "unit": "MHz"
+                        }
+                    }
+                },
+                "mem": {
+                    "current_level": 0,
+                    "frequency_levels": {
+                        "Level 0": {
+                            "value": "96",
+                            "unit": "MHz"
+                        },
+                        "Level 1": {
+                            "value": "456",
+                            "unit": "MHz"
+                        },
+                        "Level 2": {
+                            "value": "673",
+                            "unit": "MHz"
+                        },
+                        "Level 3": {
+                            "value": "1000",
+                            "unit": "MHz"
+                        }
+                    }
+                },
+                "df": {
+                    "current_level": 1,
+                    "frequency_levels": {
+                        "Level 0": {
+                            "value": "500",
+                            "unit": "MHz"
+                        },
+                        "Level 1": {
+                            "value": "666",
+                            "unit": "MHz"
+                        },
+                        "Level 2": {
+                            "value": "1941",
+                            "unit": "MHz"
+                        }
+                    }
+                },
+                "soc": {
+                    "current_level": 0,
+                    "frequency_levels": {
+                        "Level 0": {
+                            "value": "480",
+                            "unit": "MHz"
+                        },
+                        "Level 1": {
+                            "value": "1200",
+                            "unit": "MHz"
+                        }
+                    }
+                },
+                "dcef": {
+                    "current_level": 0,
+                    "frequency_levels": {
+                        "Level 0": {
+                            "value": "417",
+                            "unit": "MHz"
+                        },
+                        "Level 1": {
+                            "value": "1200",
+                            "unit": "MHz"
+                        }
+                    }
+                },
+                "vclk0": {
+                    "current_level": 0,
+                    "frequency_levels": {
+                        "Level 0": {
+                            "value": "0",
+                            "unit": "MHz"
+                        },
+                        "Level 1": {
+                            "value": "0",
+                            "unit": "MHz"
+                        }
+                    }
+                },
+                "vclk1": {
+                    "current_level": 0,
+                    "frequency_levels": {
+                        "Level 0": {
+                            "value": "0",
+                            "unit": "MHz"
+                        },
+                        "Level 1": {
+                            "value": "0",
+                            "unit": "MHz"
+                        }
+                    }
+                },
+                "dclk0": {
+                    "current_level": 0,
+                    "frequency_levels": {
+                        "Level 0": {
+                            "value": "0",
+                            "unit": "MHz"
+                        },
+                        "Level 1": {
+                            "value": "0",
+                            "unit": "MHz"
+                        }
+                    }
+                },
+                "dclk1": {
+                    "current_level": 0,
+                    "frequency_levels": {
+                        "Level 0": {
+                            "value": "0",
+                            "unit": "MHz"
+                        },
+                        "Level 1": {
+                            "value": "0",
+                            "unit": "MHz"
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

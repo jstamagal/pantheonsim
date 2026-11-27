@@ -434,6 +434,11 @@ VTEST(the_rx_6700_xt_profile_is_the_measured_card_to_the_byte) {
   a_radeon_is_the_measured_card_to_the_byte("amd/rx6700xt", "rx6700xt", "amd-rx6700xt");
 }
 
+VTEST(the_pro_v620_profile_is_the_measured_card_to_the_byte) {
+  TempMachine m("v620");
+  a_radeon_is_the_measured_card_to_the_byte("amd/v620", "v620", "amd-v620");
+}
+
 // The RX 6900 XT shares the RX 6800's chip but not its board, so it keeps the generic layout.
 VTEST(the_rx_6900_xt_keeps_the_generic_layout) {
   TempMachine m("rx6900");
