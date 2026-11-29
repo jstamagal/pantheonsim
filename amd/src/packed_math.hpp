@@ -68,6 +68,33 @@ inline uint16_t float_to_half(float f) {
   return static_cast<uint16_t>(sign | r);
 }
 
+// The binary16 that a * b + c rounds to in ONE step, which is what v_fma_mixlo_f16 and v_fma_mixhi_f16 store: the card does not round the
+// multiply-add to a float first. Measured on two Radeon Pro V620 (gfx1030): 0x1.857356p-6f * -182.0f + 0 stores 0xC453; the float product is
+// -0x1.14ep+2, exactly midway between two halves, and rounding that float would give 0xC454 instead. The exact sum is formed in a double
+// (the product of two floats is exact there) and rounded to odd, so the single rounding to a half that follows is the correct one.
+// `ok` is false where this does not apply (a NaN, an infinity, or a denormal float among the sources, which the float path's modes handle).
+inline uint16_t fma_to_half_once(float a, float b, float c, bool clamp, bool& ok) {
+  const auto plain = [](float f) { const int k = std::fpclassify(f); return k == FP_NORMAL || k == FP_ZERO; };
+  ok = plain(a) && plain(b) && plain(c);
+  if (!ok) return 0;
+  const double p = static_cast<double>(a) * static_cast<double>(b), cd = c;
+  double s = p + cd;
+  const double bb = s - p, err = (p - (s - bb)) + (cd - bb);   // what the double sum lost
+  if (err != 0.0) {
+    uint64_t u;
+    std::memcpy(&u, &s, 8);
+    if (!(u & 1)) {
+      u += (err > 0.0) == (s > 0.0) ? 1 : -1;
+      std::memcpy(&s, &u, 8);
+    }
+  }
+  if (clamp) s = s <= 0.0 ? 0.0 : s > 1.0 ? 1.0 : s;
+  const _Float16 h = static_cast<_Float16>(s);
+  uint16_t bits;
+  std::memcpy(&bits, &h, 2);
+  return bits;
+}
+
 enum class Op { Fma, Add, Mul, Min, Max };
 
 // One half of one source: where its 16 bits come from, and the sign flip the instruction asks for. A register's lanes

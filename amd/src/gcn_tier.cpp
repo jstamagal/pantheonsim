@@ -1179,7 +1179,9 @@ int h_fma_mix(const Op& o, Regs& R) {
     if (kind == 0) {
       std::memcpy(&d[l], &r, 4);
     } else {
-      const uint32_t bits = vgpu::amd::packed::float_to_half(r);
+      bool once = false;
+      uint32_t bits = r == r ? vgpu::amd::packed::fma_to_half_once(v[0], v[1], v[2], o.clamp, once) : 0;
+      if (!once) bits = vgpu::amd::packed::float_to_half(r);
       d[l] = kind == 1 ? (d[l] & 0xFFFF0000u) | bits : (d[l] & 0x0000FFFFu) | bits << 16;
     }
   }

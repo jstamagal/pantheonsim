@@ -7120,13 +7120,19 @@ struct Machine {
           if (o.abs) f = std::fabs(f);
           return o.neg ? -f : f;
         };
-        float r = nan_fma<2>(source(0), source(1), source(2));
+        const float s0 = source(0), s1 = source(1), s2 = source(2);
+        float r = nan_fma<2>(s0, s1, s2);
         if (in.clamp) r = clamp01(r);
         if (op == "v_fma_mix_f32"_op) {
           write_lane(w, in.dst[0], lane, as_bits(r));
           return;
         }
-        const uint32_t bits = as_bits(half_out(w, static_cast<_Float16>(r)));
+        // The half forms round the exact multiply-add once, not the float result a second time (packed_math.hpp, fma_to_half_once).
+        bool once = false;
+        const uint16_t exact = r == r ? packed::fma_to_half_once(s0, s1, s2, in.clamp, once) : 0;
+        _Float16 hr = static_cast<_Float16>(r);
+        if (once) std::memcpy(&hr, &exact, 2);
+        const uint32_t bits = as_bits(half_out(w, hr));
         const uint32_t was = w.vgpr[in.dst[0].index][lane];
         w.vgpr[in.dst[0].index][lane] = op == "v_fma_mixlo_f16"_op ? (was & 0xFFFF0000u) | bits
                                                                 : (was & 0x0000FFFFu) | bits << 16;
